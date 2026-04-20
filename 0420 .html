@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康知識大挑戰</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; padding: 20px; background-color: #f0f2f5; }
+        #quiz-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        .option-btn { display: block; width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-btn:hover { background-color: #e8f5e9; }
+        #result { text-align: center; font-size: 1.2em; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <div id="quiz">
+        <h2 id="question">題目載入中...</h2>
+        <div id="options"></div>
+    </div>
+    <div id="result" style="display:none;"></div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "每天建議喝多少水？", a: ["500ml", "2000ml", "5000ml"], correct: 1 },
+        { q: "下列哪種脂肪被認為對心臟較健康？", a: ["反式脂肪", "飽和脂肪", "不飽和脂肪"], correct: 2 },
+        { q: "成年人每週建議至少進行多少分鐘中等強度的運動？", a: ["30分鐘", "150分鐘", "500分鐘"], correct: 1 }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const qEl = document.getElementById('question');
+        const optEl = document.getElementById('options');
+        const current = quizData[currentIdx];
+        
+        qEl.innerText = current.q;
+        optEl.innerHTML = '';
+        current.a.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.className = 'option-btn';
+            btn.onclick = () => checkAnswer(i);
+            optEl.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(idx) {
+        if (idx === quizData[currentIdx].correct) score++;
+        currentIdx++;
+        if (currentIdx < quizData.length) loadQuestion();
+        else showResult();
+    }
+
+    function showResult() {
+        document.getElementById('quiz').style.display = 'none';
+        const resEl = document.getElementById('result');
+        resEl.style.display = 'block';
+        resEl.innerText = `遊戲結束！你的得分是：${score} / ${quizData.length}`;
+    }
+
+    loadQuestion();
+</script>
+</body>
+</html>
